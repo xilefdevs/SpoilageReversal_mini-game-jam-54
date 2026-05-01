@@ -13,7 +13,8 @@ func _on_process(_delta : float) -> void:
 func _on_physics_process(_delta : float) -> void:
 	if direction.x == 0:
 		transition.emit("idle")
-
+	if player.is_on_floor() and Input.is_action_pressed("up"):
+		transition.emit("jump")
 	
 func _on_next_transitions() -> void:
 	pass

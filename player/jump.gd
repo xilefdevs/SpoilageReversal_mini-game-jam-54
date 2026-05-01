@@ -1,8 +1,10 @@
 extends NodeState
 @onready var player: Player = $"../.."
 @export var jump_velocity: float = 200
-@export var gravity: float = 100
-@export var acceleration: float = 8
+
+@export var gravity: float = 700
+@export var acceleration: float = 2
+@onready var animation_player: AnimationPlayer = $"../../AnimationPlayer"
 
 
 
@@ -13,15 +15,19 @@ func _on_process(delta : float) -> void:
 		
 		
 func _on_physics_process(_delta : float) -> void:
-	pass
-
+	if Input.is_action_pressed("left") or Input.is_action_pressed("right"):
+			transition.emit("walk")
+	if player.is_on_floor() and direction.x == 0:
+		transition.emit("idle")
+	
 
 func _on_next_transitions() -> void:
 	pass
 
 
 func _on_enter() -> void:
-	
+	player.global_position.y -= 1
+	player.velocity.y = -jump_velocity / acceleration
 	pass
 
 func _on_exit() -> void:

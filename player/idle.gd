@@ -6,10 +6,12 @@ extends NodeState
 func _on_process(_delta : float) -> void:
 	if direction.x != 0:
 		transition.emit("walk")
-
+	if Input.is_action_just_pressed("up") and player.is_on_floor():
+		transition.emit("jump")
 func _on_physics_process(_delta : float) -> void:
 	player.update_velocity(0, 8)
-	
+
+
 
 
 func _on_next_transitions() -> void:

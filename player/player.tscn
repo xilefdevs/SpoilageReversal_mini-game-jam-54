@@ -183,4 +183,3 @@ script = ExtResource("5_qjkh3")
 
 [node name="jump" type="Node" parent="state_machine" unique_id=243949585]
 script = ExtResource("6_g6k8r")
-jump_velocity = 20.0

@@ -3,7 +3,8 @@ extends CharacterBody2D
 
 var direction: Vector2 = Vector2.ZERO
 @export var speed: float = 10.5
-@export var gravity: float = 980
+@export var gravity: float = 200
+
 
 func _ready() -> void:
 	pass
