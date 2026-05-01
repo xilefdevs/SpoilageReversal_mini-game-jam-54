@@ -1,0 +1,179 @@
+[gd_scene format=3 uid="uid://8ci8o8jcj7nh"]
+
+[ext_resource type="Texture2D" uid="uid://coacv5y47on3g" path="res://player/monkeyF.png" id="1_oul6g"]
+[ext_resource type="Script" uid="uid://ct4el4a4vwily" path="res://player/player.gd" id="1_rkbax"]
+[ext_resource type="Script" uid="uid://b43gbv1nt6qga" path="res://state_machine/node_state_machine.gd" id="3_yw30f"]
+[ext_resource type="Script" uid="uid://dd0e875cth5tm" path="res://player/walk.gd" id="4_qjkh3"]
+[ext_resource type="Script" uid="uid://c57443es310gh" path="res://player/idle.gd" id="5_qjkh3"]
+
+[sub_resource type="Animation" id="Animation_rkbax"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("monkeyWalk:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("monkeyWalk:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_qjkh3"]
+resource_name = "idleB"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("monkeyWalk:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_g1dw6"]
+resource_name = "idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("monkeyWalk:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="Animation" id="Animation_g6k8r"]
+resource_name = "idleR"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("monkeyWalk:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [4, 5]
+}
+
+[sub_resource type="Animation" id="Animation_boad6"]
+resource_name = "walkL"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("monkeyWalk:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [6, 7]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("monkeyWalk:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_yw30f"]
+resource_name = "walk"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("monkeyWalk:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [6, 7]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("monkeyWalk:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yw30f"]
+_data = {
+&"RESET": SubResource("Animation_rkbax"),
+&"idleB": SubResource("Animation_qjkh3"),
+&"idleF": SubResource("Animation_g1dw6"),
+&"idleR": SubResource("Animation_g6k8r"),
+&"walkL": SubResource("Animation_boad6"),
+&"walkR": SubResource("Animation_yw30f")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_oul6g"]
+height = 28.0
+
+[node name="Player" type="CharacterBody2D" unique_id=611027185]
+script = ExtResource("1_rkbax")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=168094205]
+libraries/ = SubResource("AnimationLibrary_yw30f")
+autoplay = &"idleF"
+
+[node name="monkeyWalk" type="Sprite2D" parent="." unique_id=1928865927]
+position = Vector2(83, 35)
+texture = ExtResource("1_oul6g")
+hframes = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=393666291]
+visible = false
+position = Vector2(0, 2)
+shape = SubResource("CapsuleShape2D_oul6g")
+
+[node name="state_machine" type="Node" parent="." unique_id=254499616 node_paths=PackedStringArray("initial_node_state")]
+script = ExtResource("3_yw30f")
+initial_node_state = NodePath("idle")
+
+[node name="walk" type="Node" parent="state_machine" unique_id=546618661 node_paths=PackedStringArray("player")]
+script = ExtResource("4_qjkh3")
+player = NodePath("../..")
+
+[node name="idle" type="Node" parent="state_machine" unique_id=121234983]
+script = ExtResource("5_qjkh3")
