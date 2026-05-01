@@ -2,19 +2,14 @@ extends NodeState
 @onready var animation_player: AnimationPlayer = $"../../AnimationPlayer"
 @onready var player: Player = $"../.."
 
-func _on_process(_delta : float) -> void:
-	pass
 
+func _on_process(_delta : float) -> void:
+	if direction.x != 0:
+		transition.emit("walk")
 
 func _on_physics_process(_delta : float) -> void:
-	pass
+	player.update_velocity(0, 8)
 	
-	
-	
-	
-func _input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed:
-		transition.emit("walk")
 
 
 func _on_next_transitions() -> void:

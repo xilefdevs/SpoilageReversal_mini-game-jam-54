@@ -3,7 +3,7 @@ extends Node
 
 @warning_ignore("unused_signal")
 signal transition 
-
+static var direction: Vector2
 
 func _on_process(_delta : float) -> void:
 	pass

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://b43gbv1nt6qga" path="res://state_machine/node_state_machine.gd" id="3_yw30f"]
 [ext_resource type="Script" uid="uid://dd0e875cth5tm" path="res://player/walk.gd" id="4_qjkh3"]
 [ext_resource type="Script" uid="uid://c57443es310gh" path="res://player/idle.gd" id="5_qjkh3"]
+[ext_resource type="Script" uid="uid://clfa7a7gtd7qv" path="res://player/jump.gd" id="6_g6k8r"]
 
 [sub_resource type="Animation" id="Animation_rkbax"]
 length = 0.001
@@ -151,14 +152,16 @@ _data = {
 height = 28.0
 
 [node name="Player" type="CharacterBody2D" unique_id=611027185]
+position = Vector2(204, 124)
+collision_layer = 4
 script = ExtResource("1_rkbax")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=168094205]
 libraries/ = SubResource("AnimationLibrary_yw30f")
 autoplay = &"idleF"
+speed_scale = 1.5
 
 [node name="monkeyWalk" type="Sprite2D" parent="." unique_id=1928865927]
-position = Vector2(83, 35)
 texture = ExtResource("1_oul6g")
 hframes = 8
 
@@ -177,3 +180,7 @@ player = NodePath("../..")
 
 [node name="idle" type="Node" parent="state_machine" unique_id=121234983]
 script = ExtResource("5_qjkh3")
+
+[node name="jump" type="Node" parent="state_machine" unique_id=243949585]
+script = ExtResource("6_g6k8r")
+jump_velocity = 20.0
