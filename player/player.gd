@@ -2,8 +2,8 @@ class_name Player
 extends CharacterBody2D
 
 var direction: Vector2 = Vector2.ZERO
-@export var speed: float = 10.5
-@export var gravity: float = 200
+@export var speed: float = 100
+@export var gravity: float = 600
 
 
 func _ready() -> void:
