@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dqoerc2o6tp48"]
+
+[ext_resource type="PackedScene" uid="uid://bfn2bb7nbwp4e" path="res://levels/level.tscn" id="1_e2o6t"]
+[ext_resource type="Script" uid="uid://bp8jubyvgl7ev" path="res://game.gd" id="1_feb5d"]
+[ext_resource type="PackedScene" uid="uid://8ci8o8jcj7nh" path="res://player/player.tscn" id="2_e2o6t"]
+
+[node name="game" type="Node2D" unique_id=24088279]
+script = ExtResource("1_feb5d")
+
+[node name="level" parent="." unique_id=384561105 instance=ExtResource("1_e2o6t")]
+
+[node name="Player" parent="." unique_id=611027185 instance=ExtResource("2_e2o6t")]
+position = Vector2(31, 82)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=864333940]
+limit_left = 0
+limit_top = 0
+limit_right = 1280
+limit_bottom = 260
+
+[editable path="level"]
+[editable path="level/Diebox"]
