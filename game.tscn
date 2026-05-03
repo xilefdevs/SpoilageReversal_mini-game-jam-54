@@ -9,10 +9,10 @@ script = ExtResource("1_feb5d")
 
 [node name="level" parent="." unique_id=384561105 instance=ExtResource("1_e2o6t")]
 
-[node name="Player" parent="." unique_id=611027185 instance=ExtResource("2_e2o6t")]
+[node name="Player" parent="level" unique_id=611027185 instance=ExtResource("2_e2o6t")]
 position = Vector2(31, 82)
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=864333940]
+[node name="Camera2D" type="Camera2D" parent="level/Player" unique_id=864333940]
 limit_left = 0
 limit_top = 0
 limit_right = 1280
