@@ -1,52 +1,22 @@
-[gd_scene format=4 uid="uid://dqoerc2o6tp48"]
+[gd_scene format=3 uid="uid://dqoerc2o6tp48"]
 
-[ext_resource type="Texture2D" uid="uid://bo86fcmy4q5yl" path="res://environment/tileset.png" id="1_80nbo"]
+[ext_resource type="PackedScene" uid="uid://bfn2bb7nbwp4e" path="res://levels/level.tscn" id="1_e2o6t"]
+[ext_resource type="Script" uid="uid://bp8jubyvgl7ev" path="res://game.gd" id="1_feb5d"]
 [ext_resource type="PackedScene" uid="uid://8ci8o8jcj7nh" path="res://player/player.tscn" id="2_e2o6t"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e2o6t"]
-texture = ExtResource("1_80nbo")
-4:0/0 = 0
-4:0/0/terrain_set = 0
-4:0/0/terrain = 0
-4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-4:0/0/terrains_peering_bit/right_side = 0
-5:0/0 = 0
-5:0/0/terrain_set = 0
-5:0/0/terrain = 0
-5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-5:0/0/terrains_peering_bit/right_side = 0
-5:0/0/terrains_peering_bit/left_side = 0
-6:0/0 = 0
-6:0/0/terrain_set = 0
-6:0/0/terrain = 0
-6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:0/0/terrains_peering_bit/left_side = 0
-1:0/0 = 0
-2:1/0 = 0
-2:2/0 = 0
-3:2/0 = 0
-3:1/0 = 0
-3:0/0 = 0
-2:0/0 = 0
-1:1/0 = 0
-1:2/0 = 0
-0:0/0 = 0
-
-[sub_resource type="TileSet" id="TileSet_feb5d"]
-physics_layer_0/collision_layer = 1
-physics_layer_0/collision_mask = 5
-terrain_set_0/mode = 0
-terrain_set_0/terrain_0/name = "grassblock"
-terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
-sources/0 = SubResource("TileSetAtlasSource_e2o6t")
-
 [node name="game" type="Node2D" unique_id=24088279]
+script = ExtResource("1_feb5d")
 
-[node name="level" type="Node2D" parent="." unique_id=1201859618]
-
-[node name="ground" type="TileMapLayer" parent="level" unique_id=1232738902]
-tile_map_data = PackedByteArray("AAABAAoAAAAEAAAAAAACAAoAAAAFAAAAAAADAAoAAAAFAAAAAAAEAAoAAAAFAAAAAAAFAAoAAAAFAAAAAAAGAAoAAAAFAAAAAAAHAAoAAAAFAAAAAAAIAAoAAAAGAAAAAAAOAAoAAAAEAAAAAAAPAAoAAAAFAAAAAAAQAAoAAAAFAAAAAAARAAoAAAAFAAAAAAASAAoAAAAFAAAAAAATAAoAAAAGAAAAAAAYAAoAAAAEAAAAAAAZAAoAAAAFAAAAAAAaAAoAAAAFAAAAAAAbAAoAAAAFAAAAAAAcAAoAAAAGAAAAAAA=")
-tile_set = SubResource("TileSet_feb5d")
+[node name="level" parent="." unique_id=384561105 instance=ExtResource("1_e2o6t")]
 
 [node name="Player" parent="." unique_id=611027185 instance=ExtResource("2_e2o6t")]
-position = Vector2(44, 80)
+position = Vector2(31, 82)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=864333940]
+limit_left = 0
+limit_top = 0
+limit_right = 1280
+limit_bottom = 260
+
+[editable path="level"]
+[editable path="level/Diebox"]

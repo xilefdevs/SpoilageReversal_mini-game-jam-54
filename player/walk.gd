@@ -7,8 +7,8 @@ var current_acceleration:float
 var current_direction: float = 0
 @export var acceleration: float = 50
 func _on_process(_delta : float) -> void:
-	print(direction)
-	
+	#print(direction)
+	pass
 
 func _on_physics_process(_delta : float) -> void:
 	if direction.x == 0:

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dc42g1ibpf3ff"]
+
+[ext_resource type="Script" uid="uid://bpl2mljblr47h" path="res://components/diebox.gd" id="1_8duj4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m6lko"]
+size = Vector2(1760, 20)
+
+[node name="Diebox" type="Area2D" unique_id=2004834847]
+collision_mask = 4
+script = ExtResource("1_8duj4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1036963118]
+position = Vector2(51, 58)
+shape = SubResource("RectangleShape2D_m6lko")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

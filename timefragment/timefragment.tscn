@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cv426rpddjpb8"]
+
+[ext_resource type="Texture2D" uid="uid://bmdhhmwno3dtq" path="res://timefragment/timefragment.png" id="1_2jy1j"]
+[ext_resource type="Script" uid="uid://8qqa4y8yj0og" path="res://timefragment/timefragment.gd" id="2_hb5ej"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2jy1j"]
+radius = 6.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hb5ej"]
+atlas = ExtResource("1_2jy1j")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e6n6v"]
+atlas = ExtResource("1_2jy1j")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mb1g7"]
+atlas = ExtResource("1_2jy1j")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kblmo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hb5ej")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e6n6v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mb1g7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[node name="Timefragment" type="Area2D" unique_id=1407171952]
+collision_mask = 4
+script = ExtResource("2_hb5ej")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1600923521]
+shape = SubResource("CircleShape2D_2jy1j")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=249161525]
+sprite_frames = SubResource("SpriteFrames_kblmo")
+autoplay = "default"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

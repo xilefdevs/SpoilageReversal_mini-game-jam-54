@@ -1,0 +1,91 @@
+[gd_scene format=4 uid="uid://bfn2bb7nbwp4e"]
+
+[ext_resource type="Texture2D" uid="uid://bo86fcmy4q5yl" path="res://environment/tileset.png" id="1_80vhd"]
+[ext_resource type="PackedScene" uid="uid://cv426rpddjpb8" path="res://timefragment/timefragment.tscn" id="2_hjsbj"]
+[ext_resource type="PackedScene" uid="uid://dc42g1ibpf3ff" path="res://components/diebox.tscn" id="3_cwqvt"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e2o6t"]
+texture = ExtResource("1_80vhd")
+4:0/0 = 0
+4:0/0/terrain_set = 0
+4:0/0/terrain = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:0/0/terrains_peering_bit/right_side = 0
+5:0/0 = 0
+5:0/0/terrain_set = 0
+5:0/0/terrain = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:0/0/terrains_peering_bit/right_side = 0
+5:0/0/terrains_peering_bit/left_side = 0
+6:0/0 = 0
+6:0/0/terrain_set = 0
+6:0/0/terrain = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:0/0/terrains_peering_bit/left_side = 0
+1:0/0 = 0
+2:1/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+3:1/0 = 0
+3:0/0 = 0
+2:0/0 = 0
+1:1/0 = 0
+1:2/0 = 0
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_feb5d"]
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 5
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "grassblock"
+terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
+sources/0 = SubResource("TileSetAtlasSource_e2o6t")
+
+[node name="level1" type="Node2D" unique_id=384561105]
+
+[node name="ground" type="TileMapLayer" parent="." unique_id=269339484]
+tile_map_data = PackedByteArray("AAABAA0AAAAEAAAAAAACAA0AAAAFAAAAAAADAA0AAAAFAAAAAAAEAA0AAAAFAAAAAAAFAA0AAAAFAAAAAAAGAA0AAAAFAAAAAAAHAA0AAAAGAAAAAAANAA0AAAAEAAAAAAAOAA0AAAAFAAAAAAAPAA0AAAAFAAAAAAAQAA0AAAAGAAAAAAAVAA0AAAAEAAAAAAAWAA0AAAAFAAAAAAAXAA0AAAAGAAAAAAAaAAoAAAAEAAAAAAAbAAoAAAAFAAAAAAAcAAoAAAAFAAAAAAAdAAoAAAAGAAAAAAAhAAcAAAAEAAAAAAAiAAcAAAAFAAAAAAAjAAcAAAAFAAAAAAAkAAcAAAAGAAAAAAArAA0AAAAEAAAAAAAsAA0AAAAFAAAAAAAtAA0AAAAFAAAAAAAuAA0AAAAFAAAAAAAvAA0AAAAFAAAAAAAwAA0AAAAFAAAAAAAxAA0AAAAGAAAAAAA4ABAAAAAEAAAAAAA5ABAAAAAGAAAAAAA+AA8AAAAEAAAAAAA/AA8AAAAGAAAAAABBAAwAAAAGAAAAAABGAAoAAAAEAAAAAABHAAoAAAAFAAAAAABIAAoAAAAGAAAAAABOAAwAAAAGAAAAAABUAAwAAAAGAAAAAABXAAkAAAAEAAAAAABYAAkAAAAFAAAAAABZAAkAAAAFAAAAAABaAAkAAAAFAAAAAABbAAkAAAAGAAAAAAA=")
+tile_set = SubResource("TileSet_feb5d")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=827352600]
+z_index = -100
+offset_right = 1472.0
+offset_bottom = 262.0
+color = Color(0.7411388, 1, 0.98613244, 1)
+
+[node name="Timefragment" parent="." unique_id=1407171952 instance=ExtResource("2_hjsbj")]
+position = Vector2(104, 168)
+
+[node name="Timefragment2" parent="." unique_id=1772270347 instance=ExtResource("2_hjsbj")]
+position = Vector2(304, 160)
+
+[node name="Timefragment3" parent="." unique_id=908595355 instance=ExtResource("2_hjsbj")]
+position = Vector2(504, 104)
+
+[node name="Timefragment4" parent="." unique_id=754264358 instance=ExtResource("2_hjsbj")]
+position = Vector2(688, 112)
+
+[node name="Timefragment5" parent="." unique_id=1642683031 instance=ExtResource("2_hjsbj")]
+position = Vector2(912, 192)
+
+[node name="Timefragment6" parent="." unique_id=1735286449 instance=ExtResource("2_hjsbj")]
+position = Vector2(1088, 160)
+
+[node name="Timefragment7" parent="." unique_id=646868332 instance=ExtResource("2_hjsbj")]
+position = Vector2(1224, 144)
+
+[node name="Timefragment8" parent="." unique_id=699702897 instance=ExtResource("2_hjsbj")]
+position = Vector2(1336, 152)
+
+[node name="Timefragment9" parent="." unique_id=1891628906 instance=ExtResource("2_hjsbj")]
+position = Vector2(1432, 104)
+
+[node name="Timefragment10" parent="." unique_id=161001026 instance=ExtResource("2_hjsbj")]
+position = Vector2(848, 160)
+
+[node name="Diebox" parent="." unique_id=2004834847 instance=ExtResource("3_cwqvt")]
+
+[node name="CollisionShape2D" parent="Diebox" index="0" unique_id=1036963118]
+position = Vector2(744, 272)
+
+[editable path="Diebox"]
