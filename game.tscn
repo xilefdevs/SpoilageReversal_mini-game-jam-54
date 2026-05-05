@@ -20,6 +20,9 @@ script = ExtResource("3_ryrav")
 
 [node name="level" parent="." unique_id=384561105 instance=ExtResource("1_e2o6t")]
 
+[node name="Timefragment9" parent="level" index="10" unique_id=1527767939]
+position = Vector2(1432, 88)
+
 [node name="CollisionShape2D" parent="level/Diebox" parent_id_path=PackedInt32Array(384561105, 2004834847) index="0" unique_id=1036963118]
 position = Vector2(744, 320)
 
@@ -36,7 +39,9 @@ limit_bottom = 260
 stream = ExtResource("6_ryrav")
 bus = &"VictorySFX"
 
+[connection signal="playerVictoryTrigger" from="." to="level/Player/state_machine/idle" method="_on_game_player_victory_trigger"]
 [connection signal="updateBanana" from="." to="CanvasLayer/BananaSprite" method="_on_game_update_banana"]
 
 [editable path="level"]
 [editable path="level/Diebox"]
+[editable path="level/Player"]

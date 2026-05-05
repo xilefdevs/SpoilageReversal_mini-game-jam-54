@@ -24,3 +24,7 @@ func _on_enter() -> void:
 
 func _on_exit() -> void:
 	animation_player.stop()
+
+
+func _on_game_player_victory_trigger() -> void:
+	transition.emit("victory")

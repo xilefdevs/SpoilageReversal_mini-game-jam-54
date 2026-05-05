@@ -8,6 +8,7 @@ func _input(event: InputEvent) -> void:
 		tfnum += 1
 
 signal updateBanana
+signal playerVictoryTrigger
 
 func tfcollected():
 	emit_signal("updateBanana")
@@ -15,6 +16,7 @@ func tfcollected():
 	print("Fragments Collected:", tfnum)
 	if tfnum >= 10:
 		victory() 
+		emit_signal("playerVictoryTrigger")
 
 func victory():
 	print("victory triggered")
