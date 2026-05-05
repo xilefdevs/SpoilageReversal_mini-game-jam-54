@@ -6,7 +6,7 @@ extends NodeState
 
 
 
-func _on_process(delta : float) -> void:
+func _on_process(_delta : float) -> void:
 	pass
 	
 	

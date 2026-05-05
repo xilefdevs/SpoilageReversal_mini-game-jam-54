@@ -2,10 +2,19 @@
 
 [ext_resource type="PackedScene" uid="uid://bfn2bb7nbwp4e" path="res://levels/level.tscn" id="1_e2o6t"]
 [ext_resource type="Script" uid="uid://bp8jubyvgl7ev" path="res://game.gd" id="1_feb5d"]
+[ext_resource type="PackedScene" uid="uid://do2kdchuojqjk" path="res://banana/bananaSprite.tscn" id="2_7jktm"]
 [ext_resource type="PackedScene" uid="uid://8ci8o8jcj7nh" path="res://player/player.tscn" id="2_e2o6t"]
+[ext_resource type="Script" uid="uid://d05flmost7lp4" path="res://banana/banana_sprite.gd" id="3_ryrav"]
 
 [node name="game" type="Node2D" unique_id=24088279]
 script = ExtResource("1_feb5d")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=758920431]
+
+[node name="BananaSprite" parent="CanvasLayer" unique_id=1859410690 instance=ExtResource("2_7jktm")]
+top_level = true
+position = Vector2(464, 16)
+script = ExtResource("3_ryrav")
 
 [node name="level" parent="." unique_id=384561105 instance=ExtResource("1_e2o6t")]
 
@@ -15,8 +24,10 @@ position = Vector2(31, 82)
 [node name="Camera2D" type="Camera2D" parent="level/Player" unique_id=864333940]
 limit_left = 0
 limit_top = 0
-limit_right = 1280
+limit_right = 1472
 limit_bottom = 260
+
+[connection signal="updateBanana" from="." to="CanvasLayer/BananaSprite" method="_on_game_update_banana"]
 
 [editable path="level"]
 [editable path="level/Diebox"]

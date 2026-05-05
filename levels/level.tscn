@@ -53,35 +53,32 @@ offset_right = 1472.0
 offset_bottom = 262.0
 color = Color(0.7411388, 1, 0.98613244, 1)
 
-[node name="Timefragment" parent="." unique_id=1407171952 instance=ExtResource("2_hjsbj")]
-position = Vector2(104, 168)
+[node name="Timefragment1" parent="." unique_id=1407171952 instance=ExtResource("2_hjsbj")]
+position = Vector2(104, 144)
 
-[node name="Timefragment2" parent="." unique_id=1772270347 instance=ExtResource("2_hjsbj")]
-position = Vector2(304, 160)
+[node name="Timefragment2" parent="." unique_id=1719506649 instance=ExtResource("2_hjsbj")]
+position = Vector2(192, 152)
 
-[node name="Timefragment3" parent="." unique_id=908595355 instance=ExtResource("2_hjsbj")]
-position = Vector2(504, 104)
+[node name="Timefragment3" parent="." unique_id=553937194 instance=ExtResource("2_hjsbj")]
+position = Vector2(304, 136)
 
-[node name="Timefragment4" parent="." unique_id=754264358 instance=ExtResource("2_hjsbj")]
-position = Vector2(688, 112)
+[node name="Timefragment4" parent="." unique_id=1135168055 instance=ExtResource("2_hjsbj")]
+position = Vector2(488, 88)
 
-[node name="Timefragment5" parent="." unique_id=1642683031 instance=ExtResource("2_hjsbj")]
-position = Vector2(912, 192)
+[node name="Timefragment5" parent="." unique_id=543175222 instance=ExtResource("2_hjsbj")]
+position = Vector2(664, 120)
 
-[node name="Timefragment6" parent="." unique_id=1735286449 instance=ExtResource("2_hjsbj")]
-position = Vector2(1088, 160)
+[node name="Timefragment6" parent="." unique_id=643996478 instance=ExtResource("2_hjsbj")]
+position = Vector2(912, 200)
 
-[node name="Timefragment7" parent="." unique_id=646868332 instance=ExtResource("2_hjsbj")]
-position = Vector2(1224, 144)
+[node name="Timefragment7" parent="." unique_id=900990547 instance=ExtResource("2_hjsbj")]
+position = Vector2(1088, 120)
 
-[node name="Timefragment8" parent="." unique_id=699702897 instance=ExtResource("2_hjsbj")]
-position = Vector2(1336, 152)
+[node name="Timefragment8" parent="." unique_id=940287455 instance=ExtResource("2_hjsbj")]
+position = Vector2(1224, 120)
 
-[node name="Timefragment9" parent="." unique_id=1891628906 instance=ExtResource("2_hjsbj")]
-position = Vector2(1432, 104)
-
-[node name="Timefragment10" parent="." unique_id=161001026 instance=ExtResource("2_hjsbj")]
-position = Vector2(848, 160)
+[node name="Timefragment9" parent="." unique_id=1527767939 instance=ExtResource("2_hjsbj")]
+position = Vector2(1360, 136)
 
 [node name="Diebox" parent="." unique_id=2004834847 instance=ExtResource("3_cwqvt")]
 

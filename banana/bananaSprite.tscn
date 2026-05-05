@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://do2kdchuojqjk"]
+
+[ext_resource type="Texture2D" uid="uid://b61brl5e62h56" path="res://banana/banana.png" id="1_5kv17"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kv17"]
+atlas = ExtResource("1_5kv17")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_044uv"]
+atlas = ExtResource("1_5kv17")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8l7do"]
+atlas = ExtResource("1_5kv17")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x4qfa"]
+atlas = ExtResource("1_5kv17")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nbeim"]
+atlas = ExtResource("1_5kv17")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dqig5"]
+atlas = ExtResource("1_5kv17")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_el46x"]
+atlas = ExtResource("1_5kv17")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aav8e"]
+atlas = ExtResource("1_5kv17")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_087be"]
+atlas = ExtResource("1_5kv17")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ne1i"]
+atlas = ExtResource("1_5kv17")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n1gne"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5kv17")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_044uv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8l7do")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x4qfa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nbeim")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dqig5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_el46x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aav8e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_087be")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ne1i")
+}],
+"loop": false,
+"name": &"default",
+"speed": 1.0
+}]
+
+[node name="BananaSprite" type="AnimatedSprite2D" unique_id=1859410690]
+sprite_frames = SubResource("SpriteFrames_n1gne")
