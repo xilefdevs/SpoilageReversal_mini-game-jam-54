@@ -35,6 +35,7 @@ texture = ExtResource("1_80vhd")
 7:0/0 = 0
 7:0/0/terrain_set = 0
 7:0/0/terrain = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
 [sub_resource type="TileSet" id="TileSet_feb5d"]
 physics_layer_0/collision_layer = 1
@@ -82,6 +83,9 @@ position = Vector2(1224, 120)
 
 [node name="Timefragment9" parent="." unique_id=1527767939 instance=ExtResource("2_hjsbj")]
 position = Vector2(1360, 136)
+
+[node name="Timefragment10" parent="." unique_id=923251115 instance=ExtResource("2_hjsbj")]
+position = Vector2(768, 192)
 
 [node name="Diebox" parent="." unique_id=2004834847 instance=ExtResource("3_cwqvt")]
 

@@ -3,6 +3,8 @@ extends NodeState
 @export var jump_velocity: float = 300
 @export var acceleration: float = 2
 @onready var animation_player: AnimationPlayer = $"../../AnimationPlayer"
+@onready var jumpsfx: AudioStreamPlayer2D = $jumpsfx
+
 
 
 
@@ -25,8 +27,10 @@ func _on_next_transitions() -> void:
 
 
 func _on_enter() -> void:
+	jumpsfx.play()
 	player.global_position.y -= 1
 	player.velocity.y = -jump_velocity
+	
 	pass
 
 func _on_exit() -> void:

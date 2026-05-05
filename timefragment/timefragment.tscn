@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bmdhhmwno3dtq" path="res://timefragment/timefragment.png" id="1_2jy1j"]
 [ext_resource type="Script" uid="uid://8qqa4y8yj0og" path="res://timefragment/timefragment.gd" id="2_hb5ej"]
+[ext_resource type="AudioStream" uid="uid://b7j33ao20oxi1" path="res://sound/fragmentPickup.wav" id="3_e6n6v"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2jy1j"]
 radius = 6.0
@@ -45,5 +46,8 @@ shape = SubResource("CircleShape2D_2jy1j")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=249161525]
 sprite_frames = SubResource("SpriteFrames_kblmo")
 autoplay = "default"
+
+[node name="collectedSFX" type="AudioStreamPlayer2D" parent="." unique_id=1388808098]
+stream = ExtResource("3_e6n6v")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

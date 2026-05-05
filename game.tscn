@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://do2kdchuojqjk" path="res://banana/bananaSprite.tscn" id="2_7jktm"]
 [ext_resource type="PackedScene" uid="uid://8ci8o8jcj7nh" path="res://player/player.tscn" id="2_e2o6t"]
 [ext_resource type="Script" uid="uid://d05flmost7lp4" path="res://banana/banana_sprite.gd" id="3_ryrav"]
+[ext_resource type="AudioStream" uid="uid://ctbedyggm8wb4" path="res://sound/bananaRestored.wav" id="6_ryrav"]
 
 [node name="game" type="Node2D" unique_id=24088279]
 script = ExtResource("1_feb5d")
@@ -30,6 +31,10 @@ limit_left = 0
 limit_top = 0
 limit_right = 1472
 limit_bottom = 260
+
+[node name="victorySFX" type="AudioStreamPlayer2D" parent="." unique_id=1092135820]
+stream = ExtResource("6_ryrav")
+bus = &"VictorySFX"
 
 [connection signal="updateBanana" from="." to="CanvasLayer/BananaSprite" method="_on_game_update_banana"]
 
