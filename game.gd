@@ -3,9 +3,9 @@ var tfnum: int = 0
 
 @onready var victory_sfx: AudioStreamPlayer2D = $victorySFX
 
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("tfnumdebug"):
-		tfnum += 1
+#func _input(event: InputEvent) -> void:
+	#if event.is_action_pressed("tfnumdebug"):
+		#tfnum += 1
 
 signal updateBanana
 signal playerVictoryTrigger

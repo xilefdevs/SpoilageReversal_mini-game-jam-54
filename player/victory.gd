@@ -28,3 +28,11 @@ func _on_enter() -> void:
 
 func _on_exit() -> void:
 	pass
+
+
+func _on_victoryanim_animation_finished() -> void:
+	player.set_physics_process(true)
+	victoryanim.stop()
+	monkey_walk.show()
+	victoryanim.hide()
+	transition.emit("idle")

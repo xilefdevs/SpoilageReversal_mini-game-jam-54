@@ -1,10 +1,9 @@
-[gd_scene format=3 uid="uid://dqoerc2o6tp48"]
+[gd_scene format=4 uid="uid://dqoerc2o6tp48"]
 
 [ext_resource type="PackedScene" uid="uid://bfn2bb7nbwp4e" path="res://levels/level.tscn" id="1_e2o6t"]
 [ext_resource type="Script" uid="uid://bp8jubyvgl7ev" path="res://game.gd" id="1_feb5d"]
 [ext_resource type="PackedScene" uid="uid://do2kdchuojqjk" path="res://banana/bananaSprite.tscn" id="2_7jktm"]
 [ext_resource type="PackedScene" uid="uid://8ci8o8jcj7nh" path="res://player/player.tscn" id="2_e2o6t"]
-[ext_resource type="Script" uid="uid://d05flmost7lp4" path="res://banana/banana_sprite.gd" id="3_ryrav"]
 [ext_resource type="AudioStream" uid="uid://ctbedyggm8wb4" path="res://sound/bananaRestored.wav" id="6_ryrav"]
 
 [node name="game" type="Node2D" unique_id=24088279]
@@ -14,14 +13,23 @@ script = ExtResource("1_feb5d")
 
 [node name="BananaSprite" parent="CanvasLayer" unique_id=1859410690 instance=ExtResource("2_7jktm")]
 top_level = true
-position = Vector2(448, 32)
+position = Vector2(440, 40)
 scale = Vector2(2, 2)
-script = ExtResource("3_ryrav")
+
+[node name="Sprite2D" parent="CanvasLayer/BananaSprite" index="0" unique_id=1388752953]
+position = Vector2(0.5, 3.5)
 
 [node name="level" parent="." unique_id=384561105 instance=ExtResource("1_e2o6t")]
+position = Vector2(0, 32)
+
+[node name="ground" parent="level" index="0" unique_id=269339484]
+tile_map_data = PackedByteArray("AAABAA0AAAAEAAAAAAACAA0AAAAFAAAAAAADAA0AAAAFAAAAAAAEAA0AAAAFAAAAAAAFAA0AAAAFAAAAAAAGAA0AAAAFAAAAAAAHAA0AAAAGAAAAAAANAA0AAAAEAAAAAAAOAA0AAAAFAAAAAAAPAA0AAAAFAAAAAAAQAA0AAAAGAAAAAAAVAA0AAAAEAAAAAAAWAA0AAAAFAAAAAAAXAA0AAAAGAAAAAAAaAAoAAAAEAAAAAAAbAAoAAAAFAAAAAAAcAAoAAAAFAAAAAAAdAAoAAAAGAAAAAAAhAAcAAAAEAAAAAAAiAAcAAAAFAAAAAAAjAAcAAAAFAAAAAAAkAAcAAAAGAAAAAAArAA0AAAAEAAAAAAAsAA0AAAAFAAAAAAAtAA0AAAAFAAAAAAAuAA0AAAAFAAAAAAAvAA0AAAAFAAAAAAAwAA0AAAAFAAAAAAAxAA0AAAAGAAAAAAA+AA8AAAAEAAAAAAA/AA8AAAAGAAAAAABBAAwAAAAHAAAAAABGAAoAAAAEAAAAAABHAAoAAAAFAAAAAABIAAoAAAAGAAAAAABOAAwAAAAHAAAAAABUAAwAAAAHAAAAAABXAAkAAAAEAAAAAABYAAkAAAAFAAAAAABZAAkAAAAFAAAAAABaAAkAAAAFAAAAAABbAAkAAAAGAAAAAAA4AA8AAAAEAAAAAAA5AA8AAAAGAAAAAAA=")
+
+[node name="ColorRect" parent="level" index="1" unique_id=827352600]
+offset_top = -32.0
 
 [node name="Timefragment9" parent="level" index="10" unique_id=1527767939]
-position = Vector2(1432, 88)
+position = Vector2(1432, 48)
 
 [node name="CollisionShape2D" parent="level/Diebox" parent_id_path=PackedInt32Array(384561105, 2004834847) index="0" unique_id=1036963118]
 position = Vector2(744, 320)
@@ -33,15 +41,18 @@ position = Vector2(31, 82)
 limit_left = 0
 limit_top = 0
 limit_right = 1472
-limit_bottom = 260
+limit_bottom = 290
 
 [node name="victorySFX" type="AudioStreamPlayer2D" parent="." unique_id=1092135820]
 stream = ExtResource("6_ryrav")
 bus = &"VictorySFX"
 
+[connection signal="playerVictoryTrigger" from="." to="CanvasLayer/BananaSprite" method="_on_game_player_victory_trigger"]
 [connection signal="playerVictoryTrigger" from="." to="level/Player/state_machine/idle" method="_on_game_player_victory_trigger"]
 [connection signal="updateBanana" from="." to="CanvasLayer/BananaSprite" method="_on_game_update_banana"]
+[connection signal="animation_finished" from="level/Player/victoryanim" to="level/Player/state_machine/victory" method="_on_victoryanim_animation_finished"]
 
+[editable path="CanvasLayer/BananaSprite"]
 [editable path="level"]
 [editable path="level/Diebox"]
 [editable path="level/Player"]
